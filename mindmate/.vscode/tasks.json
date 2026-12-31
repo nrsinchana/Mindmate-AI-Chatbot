@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MindMate: Backend",
+      "type": "shell",
+      "command": "${workspaceFolder}/mindmate/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
+      "options": { "cwd": "${workspaceFolder}/mindmate/backend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "mindmate-backend",
+        "pattern": { "regexp": "^(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": ".*Application startup complete.*"
+        }
+      }
+    },
+    {
+      "label": "MindMate: Frontend",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
+      "options": { "cwd": "${workspaceFolder}/mindmate/frontend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "mindmate-frontend",
+        "pattern": { "regexp": "^(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": ".*Local:.*127\\.0\\.0\\.1:5173.*"
+        }
+      }
+    },
+    {
+      "label": "MindMate: Run Full Project",
+      "dependsOn": ["MindMate: Backend", "MindMate: Frontend"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
